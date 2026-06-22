@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimador de Salário | Machine Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <h1>Estimador de Salário</h1>
+      <p>Informe o perfil profissional e receba uma estimativa de salário gerada pelo nosso modelo de Machine Learning.</p>
+    </header>
+
+    <section class="card">
+      <form id="prediction-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="job_title">Cargo</label>
+          <select id="job_title" name="job_title" required></select>
+        </div>
+
+        <div class="field">
+          <label for="experience_years">Anos de experiência</label>
+          <input type="number" id="experience_years" name="experience_years" min="0" max="60" step="1" required />
+        </div>
+
+        <div class="field">
+          <label for="education_level">Formação</label>
+          <select id="education_level" name="education_level" required></select>
+        </div>
+
+        <div class="field">
+          <label for="skills_count">Quantidade de habilidades</label>
+          <input type="number" id="skills_count" name="skills_count" min="0" step="1" required />
+        </div>
+
+        <div class="field">
+          <label for="industry">Setor / Indústria</label>
+          <select id="industry" name="industry" required></select>
+        </div>
+
+        <div class="field">
+          <label for="company_size">Porte da empresa</label>
+          <select id="company_size" name="company_size" required></select>
+        </div>
+
+        <div class="field">
+          <label for="location">Localização</label>
+          <select id="location" name="location" required></select>
+        </div>
+
+        <div class="field">
+          <label for="remote_work">Modelo de trabalho</label>
+          <select id="remote_work" name="remote_work" required></select>
+        </div>
+
+        <div class="field">
+          <label for="certifications">Certificações</label>
+          <input type="number" id="certifications" name="certifications" min="0" step="1" required />
+        </div>
+
+        <div class="field field--actions">
+          <button type="submit" id="submit-button">Estimar salário</button>
+        </div>
+      </form>
+
+      <p id="form-error" class="message message--error" hidden></p>
+    </section>
+
+    <section id="result-card" class="card card--result" hidden>
+      <span class="result-label">Salário estimado</span>
+      <strong id="result-value" class="result-value"></strong>
+      <span id="result-model" class="result-model"></span>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

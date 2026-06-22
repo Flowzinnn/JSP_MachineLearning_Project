@@ -1,0 +1,109 @@
+Alunos: Vinicius Lourençon, Nicolas Wolf, Ryan Hadas
+
+1. Definição do Problema
+O problema que quero resolver é a dificuldade de estimar o salário de um profissional com base no seu perfil, como experiência, cargo, habilidades e tipo de empresa.
+Hoje em dia, os salários variam muito mesmo entre pessoas com características parecidas, então fica difícil saber se uma proposta é justa ou se está dentro do padrão do mercado.
+Esse problema é relevante porque impacta decisões importantes, como aceitar um emprego, negociar salário ou até escolher uma área de atuação.
+Os principais impactados são:
+profissionais (principalmente quem está entrando no mercado ou mudando de área) 
+recrutadores e RH 
+empresas que precisam definir salários competitivos 
+
+2. Entendimento do Problema
+O objetivo é criar um sistema que consiga prever o salário de um profissional com base em informações do seu perfil.
+A ideia é que o usuário informe alguns dados e o sistema retorne um valor estimado.
+A solução envolve previsão de dados.
+O resultado esperado é numérico, pois será um valor de salário.
+
+3. Tipo de Aprendizado
+O tipo de aprendizado é Regressão.
+Isso porque o modelo vai prever um valor contínuo (salário), e não uma classe ou grupo.
+Se fosse algo como “baixo, médio ou alto”, seria classificação, mas como é um valor exato, é regressão.
+
+4. Variável de Saída (Target)
+O modelo irá prever o salário.
+Essa variável é numérica, pois representa um valor em dinheiro.
+
+5. Dados e Variáveis de Entrada (Features)
+Os dados serão baseados em informações do perfil profissional.
+Possíveis variáveis de entrada:
+cargo 
+nível de experiência 
+formação 
+habilidades (skills) 
+tipo de indústria 
+porte da empresa 
+local de trabalho 
+Esses atributos influenciam diretamente o salário, então fazem sentido como entrada do modelo.
+Os dados são acessíveis, pois vêm de um dataset público.
+
+6. Fonte dos Dados
+Os dados virão de uma base pública do Kaggle:
+ Job Salary Prediction Dataset
+https://www.kaggle.com/datasets/nalisha/job-salary-prediction-dataset
+Escolhi essa base porque já contém informações relevantes como cargo, experiência e salário, o que facilita o desenvolvimento do modelo.
+
+7. Exploração Inicial dos Dados (Hipóteses)
+Antes de implementar, algumas hipóteses:
+quanto maior a experiência, maior o salário 
+cargos mais altos tendem a ter salários maiores 
+algumas habilidades podem aumentar o salário 
+empresas maiores podem pagar melhor 
+o setor da empresa pode influenciar bastante 
+Também acredito que o salário não depende de uma única variável, mas de uma combinação delas.
+
+8. Preparação dos Dados
+Será necessário fazer alguns tratamentos, como:
+remover valores faltantes 
+tratar dados inconsistentes 
+transformar dados categóricos (ex: cargo, indústria) em formato numérico 
+analisar possíveis outliers (salários muito altos ou baixos) 
+selecionar as variáveis mais importantes 
+
+9. Modelagem
+A abordagem será usar modelos de regressão.
+Pretendo testar:
+Regressão Linear (modelo base) 
+Decision Tree Regressor 
+Random Forest Regressor 
+A ideia é começar com algo simples e depois comparar com modelos mais robustos.
+
+10. Avaliação do Modelo
+O modelo será avaliado usando métricas como:
+MAE (erro médio absoluto) 
+RMSE 
+R² 
+Vou comparar os valores reais com os previstos para ver o desempenho.
+Um bom modelo é aquele que tem erro baixo e consegue prever valores próximos da realidade.
+
+11. Aplicação da Solução
+A solução será usada por pessoas que querem estimar salário com base no seu perfil.
+A interação será por um front-end simples, onde o usuário preenche:
+cargo 
+experiência 
+habilidades 
+tipo de empresa 
+etc 
+Esses dados serão enviados para o modelo.
+A saída será:
+salário estimado 
+
+12. Integração com Sistema (Opcional)
+O modelo poderá ser usado via API.
+Fluxo:
+front-end ? API ? modelo ? resposta
+A ideia é usar:
+API em Python (Flask ou FastAPI) 
+modelo salvo com joblib 
+O usuário preenche os dados ? API recebe ? modelo processa ? retorna o salário.
+
+13. Resultados Esperados
+Espero obter um modelo que consiga prever salários de forma coerente com o dataset.
+Também espero ter um sistema funcional com:
+modelo treinado 
+API funcionando 
+front-end simples integrado 
+Um bom resultado será:
+previsões próximas da realidade 
+erro baixo nas métricas 
+sistema funcionando de ponta a ponta
